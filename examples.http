@@ -1,0 +1,127 @@
+### Exemples d'utilisation de l'API Agence Immobilière
+### Utilisable avec l'extension REST Client de VS Code
+
+### 1. Vérifier le serveur
+GET http://localhost:3000/health
+
+###
+
+### 2. Récupérer tous les biens (première page)
+GET http://localhost:3000/api/properties
+
+###
+
+### 3. Récupérer les biens avec pagination
+GET http://localhost:3000/api/properties?page=1&limit=5
+
+###
+
+### 4. Filtrer les maisons à vendre
+GET http://localhost:3000/api/properties?status=for_sale&type=house
+
+###
+
+### 5. Filtrer les appartements à louer
+GET http://localhost:3000/api/properties?status=for_rent&type=apartment
+
+###
+
+### 6. Rechercher par ville
+GET http://localhost:3000/api/properties?city=Paris
+
+###
+
+### 7. Rechercher par nom
+GET http://localhost:3000/api/properties?search=villa
+
+###
+
+### 8. Filtrer par prix
+GET http://localhost:3000/api/properties?priceMin=300000&priceMax=500000
+
+###
+
+### 9. Filtrer par nombre de pièces
+GET http://localhost:3000/api/properties?roomsMin=3&roomsMax=5
+
+###
+
+### 10. Filtrer par surface
+GET http://localhost:3000/api/properties?surfaceMin=100&surfaceMax=300
+
+###
+
+### 11. Filtrer par DPE
+GET http://localhost:3000/api/properties?dpe=B
+
+###
+
+### 12. Combiner plusieurs filtres
+GET http://localhost:3000/api/properties?status=for_sale&type=house&priceMin=300000&priceMax=800000&roomsMin=3
+
+###
+
+### 13. Récupérer le détail d'un bien
+GET http://localhost:3000/api/properties/1
+
+###
+
+### 14. Récupérer le détail d'un autre bien
+GET http://localhost:3000/api/properties/2
+
+###
+
+### 15. Calculer l'estimation de crédit - Petit apport, long terme
+POST http://localhost:3000/api/properties/estimate/loan
+Content-Type: application/json
+
+{
+  "propertyId": 1,
+  "downPayment": 150000,
+  "interestRate": 3.5,
+  "loanDuration": 25
+}
+
+###
+
+### 16. Calculer l'estimation de crédit - Apport important, court terme
+POST http://localhost:3000/api/properties/estimate/loan
+Content-Type: application/json
+
+{
+  "propertyId": 1,
+  "downPayment": 300000,
+  "interestRate": 2.9,
+  "loanDuration": 15
+}
+
+###
+
+### 17. Calculer l'estimation de crédit - Villa de luxe
+POST http://localhost:3000/api/properties/estimate/loan
+Content-Type: application/json
+
+{
+  "propertyId": 7,
+  "downPayment": 400000,
+  "interestRate": 3.2,
+  "loanDuration": 20
+}
+
+###
+
+### 18. Test d'erreur - Bien non trouvé
+GET http://localhost:3000/api/properties/9999
+
+###
+
+### 19. Test d'erreur - Paramètres manquants pour le crédit
+POST http://localhost:3000/api/properties/estimate/loan
+Content-Type: application/json
+
+{
+  "propertyId": 1,
+  "downPayment": 150000
+}
+
+###

@@ -1,0 +1,276 @@
+{
+  "info": {
+    "_postman_id": "immobilier-api-collection",
+    "name": "API Agence Immobilière",
+    "description": "Collection de tests pour l'API d'agence immobilière",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Biens Immobiliers",
+      "item": [
+        {
+          "name": "Lister tous les biens",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/properties",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "properties"]
+            }
+          }
+        },
+        {
+          "name": "Lister avec pagination",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/properties?page=1&limit=5",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "properties"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Maisons à vendre",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/properties?status=for_sale&type=house",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "properties"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "for_sale"
+                },
+                {
+                  "key": "type",
+                  "value": "house"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Appartements à louer",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/properties?status=for_rent&type=apartment",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "properties"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "for_rent"
+                },
+                {
+                  "key": "type",
+                  "value": "apartment"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Rechercher par ville (Paris)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/properties?city=Paris",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "properties"],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "Paris"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtrer par prix (300k-500k)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/properties?priceMin=300000&priceMax=500000",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "properties"],
+              "query": [
+                {
+                  "key": "priceMin",
+                  "value": "300000"
+                },
+                {
+                  "key": "priceMax",
+                  "value": "500000"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtrer par surface",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/properties?surfaceMin=100&surfaceMax=300",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "properties"],
+              "query": [
+                {
+                  "key": "surfaceMin",
+                  "value": "100"
+                },
+                {
+                  "key": "surfaceMax",
+                  "value": "300"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Détail du bien (ID: 1)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/api/properties/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "properties", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Estimation de Crédit",
+      "item": [
+        {
+          "name": "Estimer un crédit - Apport 150k, 3.5%, 25 ans",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyId\": 1,\n  \"downPayment\": 150000,\n  \"interestRate\": 3.5,\n  \"loanDuration\": 25\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/properties/estimate/loan",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "properties", "estimate", "loan"]
+            }
+          }
+        },
+        {
+          "name": "Estimer un crédit - Apport 300k, 2.9%, 15 ans",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyId\": 1,\n  \"downPayment\": 300000,\n  \"interestRate\": 2.9,\n  \"loanDuration\": 15\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/properties/estimate/loan",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "properties", "estimate", "loan"]
+            }
+          }
+        },
+        {
+          "name": "Estimer un crédit - Villa luxe",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"propertyId\": 7,\n  \"downPayment\": 400000,\n  \"interestRate\": 3.2,\n  \"loanDuration\": 20\n}"
+            },
+            "url": {
+              "raw": "http://localhost:3000/api/properties/estimate/loan",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["api", "properties", "estimate", "loan"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tests",
+      "item": [
+        {
+          "name": "Santé du serveur",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
